@@ -182,7 +182,9 @@ class HFAController extends Controller
             $input['document'] = Storage::disk('public')->putFile($fpath, $request->document);
         endif;
         try {
-            DB::table('patient_procedures')->where('medical_record_id', $request->medical_record_id)->where('type', 'H')->delete();
+            dd($input);
+            die;
+            //DB::table('patient_procedures')->where('medical_record_id', $request->medical_record_id)->where('type', 'H')->delete();
             $hfa = HFA::find($id);
             $hfa->update($input);
             if (!empty($input['procedure'])) :
