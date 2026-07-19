@@ -10,7 +10,11 @@
             src: url("{{ storage_path('/fonts/TholikaTraditionalUnicode.ttf') }}") format("truetype");
         }*/
         body {
-            background-image: url('./storage/assets/images/letter-head.jpeg');
+            @if(Helper::subdomain() == 'emrsas')
+                background-image: url('./storage/assets/images/letter-head-sas.jpg');
+            @else
+                background-image: url('./storage/assets/images/letter-head.jpeg');
+            @endif
             width: 100%;
             background-size: cover;
         }
