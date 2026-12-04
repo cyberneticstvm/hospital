@@ -45,21 +45,21 @@
     <table width="100%" class="bordered" cellpadding="0" cellspacing="0">
         <thead>
             <tr>
-                <th text-align="center" colspan="4">PRODUCT TRANSFER ON {{ $transfer->tdate }}</th>
+                <th text-align="center" colspan="4">PRODUCT TRANSFER ON {{ $transfer?->tdate }}</th>
             </tr>
         </thead>
         <tbody>
             <tr>
                 <td>From Branch</td>
-                <td>{{ $transfer->from_branch }}</td>
+                <td>{{ $transfer?->from_branch }}</td>
                 <td>To Branch</td>
-                <td>{{ $transfer->to_branch }}</td>
+                <td>{{ $transfer?->to_branch }}</td>
             </tr>
             <tr>
                 <td>Transfer No.</td>
-                <td>{{ $transfer->id }}</td>
+                <td>{{ $transfer?->id }}</td>
                 <td>Transfer note</td>
-                <td>{{ $transfer->transfer_note }}</td>
+                <td>{{ $transfer?->transfer_note }}</td>
             </tr>
         </tbody>
     </table>
@@ -76,9 +76,9 @@
             @forelse($tdetails as $key => $tr)
             <tr>
                 <td>{{ $c++ }}</td>
-                <td>{{ $tr->product_name }}</td>
-                <td>{{ $tr->batch_number }}</td>
-                <td class="text-right">{{ $tr->qty }}</td>
+                <td>{{ $tr?->product_name }}</td>
+                <td>{{ $tr?->batch_number }}</td>
+                <td class="text-right">{{ $tr?->qty }}</td>
             </tr>
             @empty
             @endforelse

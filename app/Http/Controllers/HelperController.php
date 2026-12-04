@@ -68,6 +68,8 @@ class HelperController extends Controller
         $products = Product::pluck('product_name', 'id');
         $inputs = array($request->branch_id, $request->product_id ?? '');
         $stock = collect(Helper::getStock($request->product_id ?? 0, $request->branch_id, 0));
+        dd($inputs);
+        die;
         return view('pharmacy.stock.stock', compact('stock', 'branches', 'products', 'inputs'));
     }
 
