@@ -57,7 +57,7 @@
             </tr>
             <tr>
                 <td>Transfer No.</td>
-                <td>{{ $transfer?->id }}</td>
+                <td>{{ $transfer?->id ?? 0 }}</td>
                 <td>Transfer note</td>
                 <td>{{ $transfer?->transfer_note }}</td>
             </tr>
