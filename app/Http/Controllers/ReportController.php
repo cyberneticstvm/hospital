@@ -763,6 +763,8 @@ class ReportController extends Controller
         })->when($request->product > 0, function ($q) use ($request) {
             return $q->leftJoin('product_transfer_details AS ptd', 'ptd.transfer_id', 'product_transfers.id')->where('ptd.product', $request->product);
         })->get();
+        dd($transfers);
+        die;
         return view('reports.transfer', compact('branches', 'products', 'inputs', 'transfers'));
     }
 
