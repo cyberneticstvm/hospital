@@ -71,7 +71,7 @@
                                     <td>{{ $transfer->transfer_date->format('d.M.Y') }}</td>
                                     <td>{{ $transfer->fromBr->branch_name }}</td>
                                     <td>{{ $transfer->toBr->branch_name }}</td>
-                                    <td class="text-center"><a href="/product-transfer/bill/{{ $transfer->id}}" target="_blank"><i class="fa fa-file-pdf-o text-danger"></i></a></td>
+                                    <td class="text-center"><a href="/product-transfer/bill/{{ $transfer->transfer_id}}" target="_blank"><i class="fa fa-file-pdf-o text-danger"></i></a></td>
                                 </tr>
                                 @empty
                                 @endforelse
